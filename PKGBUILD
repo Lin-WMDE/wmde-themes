@@ -22,7 +22,7 @@ license=('GPL-3.0-only')
 # plain.
 #  - noto-fonts carries both families the theme names, Noto Sans and Noto Sans Mono.
 #    libcosmic's compiled fallback is Open Sans, which nothing in this stack installs.
-#  - wmde-icons-base owns the WMDE icon theme that fun.wmde.Tk/icon_theme points at.
+#  - wmde-icons-base owns the WMDE icon theme that fun.wmde.Theme.*/icon_theme points at.
 # The wallpaper is the exception: it is named by path and drawn by wmde-bg, and depending
 # on the daemon would invert the relationship - the theme says what to show, it does not
 # own what shows it.
