@@ -1,7 +1,8 @@
 # Maintainer: WMDE <https://wmde.fun>
 #
 # The WMDE theme: every default that decides how the desktop looks. Data-only, no Rust
-# build - the files are baked by tools/wmde-theme-gen and committed here.
+# build - the files are baked by tools/wmde-theme-gen and committed here. The cursor themes
+# are the one thing built at package time: cursors/build.py renders them from SVG.
 #
 # This package is what makes a CLEAN INSTALL and a NEW USER look like WMDE without a
 # single line of code having run: cosmic-config reads /usr/share/wmde/<id>/v<N>/<key> as
@@ -12,7 +13,7 @@
 pkgname=wmde-themes
 pkgver=1.0.0
 pkgrel=1
-pkgdesc="WMDE theme - the palettes, fonts, metrics, panel, dock and wallpaper defaults"
+pkgdesc="WMDE theme - the palettes, fonts, metrics, panel, dock and wallpaper defaults, cursor themes"
 arch=('any')
 url="https://wmde.fun"
 license=('GPL-3.0-only')
@@ -30,7 +31,7 @@ depends=('noto-fonts' 'wmde-icons-base')
 # The boot splash theme is dead files without Plymouth, but the distribution decides whether
 # to boot with a splash, not the theme.
 optdepends=('plymouth: the WMDE boot splash')
-makedepends=('just' 'git')
+makedepends=('just' 'git' 'python' 'librsvg')
 source=("$pkgname::git+https://github.com/Lin-WMDE/wmde-themes.git#branch=wmde")
 sha256sums=('SKIP')
 

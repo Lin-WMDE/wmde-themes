@@ -7,6 +7,9 @@ base-dir := absolute_path(clean(rootdir / prefix))
 default-schema-target := base-dir / 'share' / 'wmde'
 # The boot splash theme; Plymouth finds themes by name under this directory.
 plymouth-target := base-dir / 'share' / 'plymouth' / 'themes' / 'wmde'
+# Cursor themes are icon-theme directories with a cursors/ subdirectory.
+icons-target := base-dir / 'share' / 'icons'
+cursor-themes := 'WMDE-cursors WMDE-cursors-white WMDE-Classic-cursors WMDE-Classic-cursors-white'
 
 default:
     @just --list
@@ -15,6 +18,7 @@ default:
 install:
     cd default_schema && find * -type f -exec install -Dm0644 '{}' '{{default-schema-target}}/{}' \;
     cd plymouth/wmde && find * -type f -exec install -Dm0644 '{}' '{{plymouth-target}}/{}' \;
+    python3 cursors/build.py '{{icons-target}}'
 
 # Uninstalls everything (requires same arguments as given to install).
 # Removes exactly the files this package installed - never a glob over the shared
@@ -22,6 +26,7 @@ install:
 uninstall:
     cd default_schema && find * -type f -exec rm -f '{{default-schema-target}}/{}' \;
     cd plymouth/wmde && find * -type f -exec rm -f '{{plymouth-target}}/{}' \;
+    for t in {{cursor-themes}}; do rm -rf '{{icons-target}}'/"$t"; done
 
 # Show the current git commit
 git-rev:
