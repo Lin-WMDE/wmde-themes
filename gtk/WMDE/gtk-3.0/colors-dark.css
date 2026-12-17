@@ -1,0 +1,34 @@
+/* WMDE colors, dark palette. Fallback only: the session writes the same names from the
+ * current theme into ~/.config/gtk-3.0/gtk.css, and a user stylesheet outranks the theme,
+ * so these values apply only while that file is missing. */
+@define-color wmde_component_bg_color #2c2c2c;
+@define-color wmde_component_fg_color #dedede;
+@define-color wmde_component_hover_color #323232;
+@define-color wmde_component_pressed_color #383838;
+@define-color wmde_component_divider_color #3a3a3a;
+@define-color wmde_component_disabled_fg_color rgba(222, 222, 222, 0.65);
+@define-color wmde_accent_text_color #8bc2ff;
+@define-color wmde_button_bg_color rgba(158, 158, 158, 0.25);
+@define-color wmde_button_fg_color #c7c7c7;
+@define-color wmde_button_hover_color rgba(99, 99, 99, 0.4);
+@define-color wmde_button_pressed_color rgba(43, 43, 43, 0.62);
+@define-color wmde_list_hover_color rgba(99, 99, 99, 0.2);
+@define-color wmde_list_pressed_color rgba(22, 22, 22, 0.5);
+@define-color wmde_window_divider_color #363638;
+@define-color wmde_entry_bg_color rgba(44, 44, 44, 0.25);
+@define-color wmde_flat_hover_color rgba(99, 99, 99, 0.2);
+@define-color wmde_flat_pressed_color rgba(22, 22, 22, 0.5);
+@define-color wmde_suggested_bg_color #0078d7;
+@define-color wmde_suggested_fg_color #ffffff;
+@define-color wmde_suggested_hover_color #1474c0;
+@define-color wmde_suggested_pressed_color #0b4776;
+@define-color wmde_destructive_bg_color #ffa09a;
+@define-color wmde_destructive_fg_color #000000;
+@define-color wmde_destructive_hover_color #e0948f;
+@define-color wmde_destructive_pressed_color #8a5b58;
+@define-color wmde_switch_off_color #808080;
+@define-color wmde_switch_knob_color #161616;
+@define-color wmde_tab_active_color rgba(99, 99, 99, 0.2);
+@define-color wmde_tab_hover_color rgba(99, 99, 99, 0.3);
+@define-color wmde_tab_pressed_color rgba(99, 99, 99, 0.25);
+@define-color wmde_popup_hover_color #4f4f4f;

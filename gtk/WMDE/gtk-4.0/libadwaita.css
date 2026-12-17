@@ -1,0 +1,302 @@
+/* WMDE rules for libadwaita applications. libadwaita ignores the GTK theme, so the session
+ * imports this file from ~/.config/gtk-4.0/gtk.css, where it runs at user priority and
+ * outranks both libadwaita and the application's own CSS.
+ *
+ * Plain GTK 4 programs read that file too. Every rule therefore starts at a node only
+ * libadwaita has - toolbarview (AdwToolbarView) or dialog (AdwDialog, AdwAlertDialog) -
+ * and plain programs, which get the same look from the WMDE theme, stay untouched.
+ * Popovers and menus live under the widget that owns them, so they are reached the same way.
+ *
+ * Only colors, corners, menus, buttons and text fields are restyled. Sizes are left to
+ * libadwaita: its adaptive layouts are computed from them. Buttons that carry a look of
+ * their own (.circular, .pill, .suggested-action, .destructive-action, .osd, .opaque)
+ * keep libadwaita's. */
+
+:root {
+  --window-radius: 4px;
+}
+
+/* Menus: square items highlighted border to border, 28 high, 2 px corners, 1 px border,
+ * no shadow; text 30 px from the outer edge. */
+toolbarview popover.menu > contents,
+dialog popover.menu > contents {
+  margin: 0;
+  padding: 0;
+  border-radius: 2px;
+  border: 1px solid @wmde_component_divider_color;
+  background-color: @wmde_component_bg_color;
+  color: @wmde_component_fg_color;
+  box-shadow: none;
+}
+
+toolbarview popover.menu > contents > stack > box,
+toolbarview popover.menu > contents > scrolledwindow > viewport > stack > box,
+dialog popover.menu > contents > stack > box,
+dialog popover.menu > contents > scrolledwindow > viewport > stack > box {
+  padding: 0;
+}
+
+toolbarview popover.menu modelbutton,
+dialog popover.menu modelbutton {
+  min-height: 28px;
+  padding: 0 8px 0 29px;
+  border-radius: 0;
+  background-color: transparent;
+  color: @wmde_component_fg_color;
+}
+
+toolbarview popover.menu modelbutton:hover,
+toolbarview popover.menu modelbutton:selected,
+dialog popover.menu modelbutton:hover,
+dialog popover.menu modelbutton:selected {
+  background-color: @wmde_component_hover_color;
+}
+
+toolbarview popover.menu modelbutton:active,
+dialog popover.menu modelbutton:active {
+  background-color: @wmde_component_pressed_color;
+}
+
+toolbarview popover.menu modelbutton:disabled,
+dialog popover.menu modelbutton:disabled {
+  color: @wmde_component_disabled_fg_color;
+  filter: none;
+}
+
+toolbarview popover.menu check.left,
+toolbarview popover.menu radio.left,
+dialog popover.menu check.left,
+dialog popover.menu radio.left {
+  margin-left: -21px;
+  margin-right: 5px;
+}
+
+toolbarview popover.menu accelerator,
+dialog popover.menu accelerator {
+  color: alpha(@wmde_component_fg_color, 0.75);
+}
+
+toolbarview popover.menu separator,
+dialog popover.menu separator {
+  margin: 3px 0;
+  min-height: 1px;
+  background-color: @wmde_component_divider_color;
+}
+
+toolbarview menubar > item,
+dialog menubar > item {
+  padding: 4px 12px;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+toolbarview menubar > item:selected,
+dialog menubar > item:selected {
+  background-color: @wmde_component_hover_color;
+  box-shadow: none;
+  color: inherit;
+}
+
+/* Popovers that are not menus: 1 px divider border, 4 px corners, no shadow. */
+toolbarview popover:not(.menu) > contents,
+dialog popover:not(.menu) > contents {
+  border: 1px solid @wmde_component_divider_color;
+  border-radius: 4px;
+  background-color: @wmde_component_bg_color;
+  color: @wmde_component_fg_color;
+  box-shadow: none;
+}
+
+/* Buttons: square, a flat fill without shadow. */
+toolbarview button:not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque),
+dialog button:not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque) {
+  border-radius: 0;
+  background-color: @wmde_button_bg_color;
+  box-shadow: none;
+}
+
+toolbarview button:not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque):hover,
+dialog button:not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque):hover {
+  background-color: @wmde_button_hover_color;
+}
+
+toolbarview button:not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque):active,
+toolbarview button:not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque):checked,
+dialog button:not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque):active,
+dialog button:not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque):checked {
+  background-color: @wmde_button_pressed_color;
+}
+
+/* Flat buttons: .flat ones, and the buttons of header bars and toolbars, which libadwaita
+ * draws flat unless they are .raised. */
+toolbarview button.flat:not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque),
+toolbarview headerbar button:not(.raised):not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque),
+toolbarview .toolbar button:not(.raised):not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque),
+dialog button.flat:not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque),
+dialog headerbar button:not(.raised):not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque) {
+  background-color: transparent;
+}
+
+toolbarview button.flat:not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque):hover,
+toolbarview headerbar button:not(.raised):not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque):hover,
+toolbarview .toolbar button:not(.raised):not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque):hover,
+dialog button.flat:not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque):hover,
+dialog headerbar button:not(.raised):not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque):hover {
+  background-color: @wmde_flat_hover_color;
+}
+
+toolbarview button.flat:not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque):active,
+toolbarview button.flat:not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque):checked,
+toolbarview headerbar button:not(.raised):not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque):active,
+toolbarview headerbar button:not(.raised):not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque):checked,
+toolbarview .toolbar button:not(.raised):not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque):active,
+toolbarview .toolbar button:not(.raised):not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque):checked,
+dialog button.flat:not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque):active,
+dialog button.flat:not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque):checked,
+dialog headerbar button:not(.raised):not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque):active,
+dialog headerbar button:not(.raised):not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque):checked {
+  background-color: @wmde_flat_pressed_color;
+}
+
+/* Text fields: 4 px corners, a 2 px border that turns accent under the pointer and while
+ * focused. */
+toolbarview entry,
+toolbarview spinbutton,
+dialog entry,
+dialog spinbutton {
+  border: 2px solid @wmde_component_divider_color;
+  border-radius: 4px;
+  background-color: @wmde_entry_bg_color;
+  box-shadow: none;
+  outline: none;
+}
+
+toolbarview entry:hover,
+toolbarview entry:focus-within,
+toolbarview spinbutton:hover,
+toolbarview spinbutton:focus-within,
+dialog entry:hover,
+dialog entry:focus-within,
+dialog spinbutton:hover,
+dialog spinbutton:focus-within {
+  border-color: @accent_bg_color;
+  outline: none;
+}
+
+/* Cards and boxed lists: 4 px corners, no shadow, dividers in the component divider. */
+toolbarview .card,
+toolbarview list.boxed-list,
+dialog .card,
+dialog list.boxed-list {
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+toolbarview list.boxed-list > row:first-child,
+dialog list.boxed-list > row:first-child {
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+}
+
+toolbarview list.boxed-list > row:last-child,
+dialog list.boxed-list > row:last-child {
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+toolbarview list.boxed-list > row,
+dialog list.boxed-list > row {
+  border-bottom-color: @wmde_component_divider_color;
+}
+
+/* Button text is regular, as in the rest of the stack. */
+toolbarview button,
+dialog button {
+  font-weight: normal;
+}
+
+/* Drop-down field: flat, no border, 8 px corners. The selectors repeat the button
+ * exclusions so they outrank the button rules above. */
+toolbarview dropdown > button:not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque),
+dialog dropdown > button:not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque) {
+  border-radius: 8px;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+toolbarview dropdown > button:not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque):hover,
+dialog dropdown > button:not(.circular):not(.pill):not(.suggested-action):not(.destructive-action):not(.osd):not(.opaque):hover {
+  background-color: @wmde_flat_hover_color;
+}
+
+/* Switch: square track and knob in the WMDE colors. */
+toolbarview switch,
+dialog switch {
+  border-radius: 0;
+  background-color: @wmde_switch_off_color;
+}
+
+toolbarview switch:checked,
+dialog switch:checked {
+  background-color: @accent_bg_color;
+}
+
+toolbarview switch > slider,
+dialog switch > slider {
+  border-radius: 0;
+  background-color: @wmde_switch_knob_color;
+  box-shadow: none;
+}
+
+/* Fragile: libadwaita 1.10 internals. libadwaita draws each window control as a circle on
+ * the image inside the button and pads the header bar 6 at the top and 7 at the sides.
+ * The controls here are WMDE's 46 x 28 rectangles, pulled into the top right corner over
+ * that padding. Check this block after every libadwaita update. */
+toolbarview headerbar windowcontrols {
+  border-spacing: 0;
+}
+
+toolbarview headerbar windowcontrols.end {
+  margin-top: -6px;
+  margin-right: -7px;
+}
+
+toolbarview headerbar windowcontrols.start {
+  margin-top: -6px;
+  margin-left: -7px;
+}
+
+toolbarview headerbar windowcontrols > button {
+  min-width: 46px;
+  min-height: 28px;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+toolbarview headerbar windowcontrols > button > image,
+toolbarview headerbar windowcontrols > button:hover > image,
+toolbarview headerbar windowcontrols > button:active > image {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+toolbarview headerbar windowcontrols > button:hover {
+  background-color: alpha(@window_fg_color, 0.06);
+}
+
+toolbarview headerbar windowcontrols > button:active {
+  background-color: alpha(@window_fg_color, 0.12);
+}
+
+toolbarview headerbar windowcontrols > button.close:hover {
+  background-color: #c42b1c;
+  color: white;
+}
+
+toolbarview headerbar windowcontrols > button.close:active {
+  background-color: shade(#c42b1c, 0.82);
+  color: white;
+}

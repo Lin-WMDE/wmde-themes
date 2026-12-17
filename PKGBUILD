@@ -13,7 +13,7 @@
 pkgname=wmde-themes
 pkgver=1.0.0
 pkgrel=1
-pkgdesc="WMDE theme - the palettes, fonts, metrics, panel, dock and wallpaper defaults, cursor themes"
+pkgdesc="WMDE theme - the palettes, fonts, metrics, panel, dock and wallpaper defaults, cursor themes, GTK themes"
 arch=('any')
 url="https://wmde.fun"
 license=('GPL-3.0-only')
@@ -27,7 +27,7 @@ license=('GPL-3.0-only')
 # The wallpaper is the exception: it is named by path and drawn by wmde-bg, and depending
 # on the daemon would invert the relationship - the theme says what to show, it does not
 # own what shows it.
-depends=('noto-fonts' 'wmde-icons-base')
+depends=('noto-fonts' 'wmde-icons-base' 'adw-gtk-theme')
 # The boot splash theme is dead files without Plymouth, but the distribution decides whether
 # to boot with a splash, not the theme.
 optdepends=('plymouth: the WMDE boot splash')

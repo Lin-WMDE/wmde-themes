@@ -1,0 +1,533 @@
+/* WMDE rules on top of adw-gtk3 for GTK 3. Colors come from the wmde_* named colors;
+ * sizes are those of the WMDE stack at 100 % scale. */
+
+/* Menus: menu bar menus, context menus and combo box menus.
+ * Square items highlighted border to border, 28 high, 2 px corners, 1 px border, no shadow. */
+/* The 1 px border is drawn by the popup window's decoration: GTK 3 does not draw a menu's
+ * own border inside a popup. */
+.csd.popup decoration,
+.menubar .csd.popup decoration {
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px @wmde_component_divider_color;
+}
+
+menu,
+.menu,
+.context-menu,
+.menubar > menuitem menu:dir(ltr),
+.menubar > menuitem menu:dir(rtl) {
+  margin: 0;
+  padding: 0;
+  border-radius: 2px;
+  border: none;
+  background-color: @wmde_component_bg_color;
+  color: @wmde_component_fg_color;
+  box-shadow: none;
+}
+
+/* Text starts 30 px from the outer edge: 1 border + 8 padding + 16 icon slot + 5 gap. The
+ * slot is GTK's toggle area, which every ordinary menu reserves whether or not it holds a
+ * check item. */
+menu menuitem,
+.menu menuitem,
+.context-menu menuitem,
+.menubar > menuitem menu:dir(ltr) menuitem,
+.menubar > menuitem menu:dir(rtl) menuitem {
+  min-height: 28px;
+  min-width: 40px;
+  padding: 0 8px;
+  border-radius: 0;
+  background-color: transparent;
+  color: @wmde_component_fg_color;
+  text-shadow: none;
+}
+
+menu menuitem:hover,
+.menu menuitem:hover,
+.context-menu menuitem:hover {
+  background-color: @wmde_component_hover_color;
+  color: @wmde_component_fg_color;
+}
+
+menu menuitem:active,
+.menu menuitem:active,
+.context-menu menuitem:active {
+  background-color: @wmde_component_pressed_color;
+}
+
+menu menuitem:disabled,
+.menu menuitem:disabled,
+.context-menu menuitem:disabled {
+  color: @wmde_component_disabled_fg_color;
+}
+
+menu menuitem accelerator,
+.menu menuitem accelerator,
+.context-menu menuitem accelerator {
+  color: alpha(@wmde_component_fg_color, 0.75);
+}
+
+menu menuitem arrow,
+.menu menuitem arrow,
+.context-menu menuitem arrow {
+  min-width: 12px;
+  min-height: 12px;
+  -gtk-icon-source: -gtk-icontheme("pan-end-symbolic");
+}
+
+/* Check and radio fill the icon slot. The toggle area of a menu without check items is
+ * measured on a check item outside any menu, so these rules carry no menu prefix. */
+menuitem check,
+menuitem radio,
+menuitem check:dir(ltr),
+menuitem radio:dir(ltr),
+menuitem check:dir(rtl),
+menuitem radio:dir(rtl) {
+  min-width: 16px;
+  min-height: 16px;
+  margin: 0 5px 0 0;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  color: @wmde_accent_text_color;
+}
+
+menu menuitem check:checked,
+.menu menuitem check:checked {
+  -gtk-icon-source: -gtk-icontheme("object-select-symbolic");
+}
+
+menu menuitem check:not(:checked):not(:indeterminate),
+.menu menuitem check:not(:checked):not(:indeterminate) {
+  -gtk-icon-source: none;
+}
+
+/* Divider: a 7 px block, 3 + 1 px line + 3, across the full inner width. */
+menu separator,
+.menu separator,
+.context-menu separator {
+  margin: 3px 0;
+  min-height: 1px;
+  background-color: @wmde_component_divider_color;
+}
+
+menu > arrow,
+.menu > arrow {
+  border: none;
+  background-color: @wmde_component_bg_color;
+}
+
+/* Popover menus (GMenuModel menus in GTK 3). */
+popover.menu {
+  padding: 0;
+  border-radius: 2px;
+  border: 1px solid @wmde_component_divider_color;
+  background-color: @wmde_component_bg_color;
+  color: @wmde_component_fg_color;
+  box-shadow: none;
+}
+
+popover.menu modelbutton.flat {
+  min-height: 28px;
+  padding: 0 8px 0 29px;
+  border-radius: 0;
+  color: @wmde_component_fg_color;
+}
+
+popover.menu modelbutton.flat:hover {
+  background-color: @wmde_component_hover_color;
+}
+
+popover.menu modelbutton.flat:active {
+  background-color: @wmde_component_pressed_color;
+}
+
+popover.menu separator {
+  margin: 3px 0;
+  min-height: 1px;
+  background-color: @wmde_component_divider_color;
+}
+
+/* Menu bar: roots padded 4 x 12, square, the open or hovered root filled like a menu item. */
+menubar {
+  padding: 0;
+  box-shadow: none;
+}
+
+menubar > menuitem,
+.menubar > menuitem {
+  min-height: 16px;
+  padding: 4px 12px;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+menubar > menuitem:hover,
+.menubar > menuitem:hover {
+  background-color: @wmde_component_hover_color;
+  box-shadow: none;
+  color: inherit;
+}
+
+menubar > menuitem:disabled,
+.menubar > menuitem:disabled {
+  color: @wmde_component_disabled_fg_color;
+}
+
+/* Buttons: square, flat fill without border, gradient or shadow.
+ * A text button is 32 high with 16 at the sides; an icon button is 32 x 32 around a 16 icon. */
+button {
+  min-height: 22px;
+  padding: 5px 16px;
+  border: none;
+  border-radius: 0;
+  background-image: none;
+  background-color: @wmde_button_bg_color;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+}
+
+button:hover {
+  background-color: @wmde_button_hover_color;
+}
+
+button:active,
+button:checked {
+  background-color: @wmde_button_pressed_color;
+}
+
+button.image-button {
+  min-width: 16px;
+  min-height: 16px;
+  padding: 8px;
+}
+
+button:focus {
+  outline: 1px solid @accent_bg_color;
+  outline-offset: 0;
+}
+
+button.flat,
+headerbar button:not(.suggested-action):not(.destructive-action),
+.toolbar button:not(.suggested-action):not(.destructive-action) {
+  background-color: transparent;
+}
+
+button.flat:hover,
+headerbar button:not(.suggested-action):not(.destructive-action):hover,
+.toolbar button:not(.suggested-action):not(.destructive-action):hover {
+  background-color: @wmde_flat_hover_color;
+}
+
+button.flat:active,
+button.flat:checked,
+headerbar button:not(.suggested-action):not(.destructive-action):active,
+headerbar button:not(.suggested-action):not(.destructive-action):checked,
+.toolbar button:not(.suggested-action):not(.destructive-action):active,
+.toolbar button:not(.suggested-action):not(.destructive-action):checked {
+  background-color: @wmde_flat_pressed_color;
+}
+
+button.suggested-action {
+  background-color: @wmde_suggested_bg_color;
+  color: @wmde_suggested_fg_color;
+}
+
+button.suggested-action:hover {
+  background-color: @wmde_suggested_hover_color;
+}
+
+button.suggested-action:active,
+button.suggested-action:checked {
+  background-color: @wmde_suggested_pressed_color;
+}
+
+button.destructive-action {
+  background-color: @wmde_destructive_bg_color;
+  color: @wmde_destructive_fg_color;
+}
+
+button.destructive-action:hover {
+  background-color: @wmde_destructive_hover_color;
+}
+
+button.destructive-action:active,
+button.destructive-action:checked {
+  background-color: @wmde_destructive_pressed_color;
+}
+
+/* Column headers of tree views are buttons too: they stay flat. */
+treeview.view header button {
+  background-color: transparent;
+}
+
+treeview.view header button:hover {
+  background-color: @wmde_flat_hover_color;
+}
+
+button.circular,
+.linked > button,
+.linked > button:first-child,
+.linked > button:last-child {
+  border-radius: 0;
+}
+
+/* Text fields: 32 high, 4 px corners, a 2 px border that turns accent under the pointer
+ * and while focused. */
+entry,
+spinbutton:not(.vertical) {
+  min-height: 28px;
+  padding-left: 8px;
+  padding-right: 8px;
+  border: 2px solid @wmde_component_divider_color;
+  border-radius: 4px;
+  background-color: @wmde_entry_bg_color;
+  box-shadow: none;
+}
+
+spinbutton:not(.vertical) entry {
+  border: none;
+  background-color: transparent;
+}
+
+entry:hover,
+entry:focus,
+spinbutton:not(.vertical):hover,
+spinbutton:not(.vertical):focus {
+  border-color: @accent_bg_color;
+  box-shadow: none;
+}
+
+spinbutton button {
+  border-radius: 0;
+}
+
+/* Switch: a square 48 x 24 track, the square knob 2 px inside it. */
+switch {
+  min-width: 44px;
+  min-height: 20px;
+  padding: 2px;
+  border: none;
+  border-radius: 0;
+  background-color: @wmde_switch_off_color;
+  box-shadow: none;
+}
+
+switch:checked {
+  background-color: @accent_bg_color;
+}
+
+switch slider {
+  min-width: 20px;
+  min-height: 20px;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background-color: @wmde_switch_knob_color;
+  box-shadow: none;
+}
+
+/* Progress bar: a 4 px square bar in the accent over a track of the window divider. */
+progressbar trough,
+progressbar progress,
+progressbar.horizontal trough,
+progressbar.horizontal progress {
+  min-height: 4px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+progressbar trough {
+  background-color: @wmde_window_divider_color;
+}
+
+progressbar progress {
+  background-color: @accent_bg_color;
+}
+
+/* Drop-down field: flat, no border, 8 px corners. Under the pointer it takes the flat
+ * button fill, which stays visible whatever the field sits on. */
+combobox button.combo {
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+combobox button.combo:hover {
+  background-color: @wmde_flat_hover_color;
+}
+
+combobox button.combo:checked {
+  background-color: @wmde_flat_pressed_color;
+}
+
+/* Popovers: component fill, 1 px divider border, 4 px corners, no shadow. */
+popover.background {
+  border: 1px solid @wmde_component_divider_color;
+  border-radius: 4px;
+  background-color: @wmde_component_bg_color;
+  color: @wmde_component_fg_color;
+  box-shadow: none;
+}
+
+/* List rows: square, hover and press from the list button, the selection a neutral fill
+ * that does not change under the pointer; text stays neutral in every state. */
+list row {
+  border-radius: 0;
+}
+
+list row.activatable:hover {
+  background-color: @wmde_list_hover_color;
+}
+
+list row.activatable:active {
+  background-color: @wmde_list_pressed_color;
+}
+
+list row:selected,
+list row:selected:hover,
+list row:selected:active,
+treeview.view:selected,
+treeview.view:selected:focus {
+  background-color: @wmde_component_hover_color;
+  color: @wmde_component_fg_color;
+}
+
+/* Sidebars: the stack's sidebar rows have 2 px corners and lie on the window. */
+.sidebar,
+.navigation-sidebar,
+placessidebar list {
+  background-color: transparent;
+}
+
+.navigation-sidebar row,
+placessidebar row {
+  border-radius: 2px;
+}
+
+/* Cards: a fill one layer up, no border or shadow, 4 px corners. */
+.card,
+list.boxed-list {
+  border: none;
+  border-radius: 4px;
+  background-color: @wmde_component_bg_color;
+  box-shadow: none;
+}
+
+list.boxed-list row {
+  border-bottom: 1px solid @wmde_component_divider_color;
+}
+
+list.boxed-list row:last-child {
+  border-bottom: none;
+}
+
+/* Tabs (GtkNotebook on top, GtkStackSwitcher): flat, 44 high, 12 padding, at least 76
+ * wide, top corners 4. A 1 px accent line under every tab and 4 px under the open one;
+ * the open and the hovered tab get a neutral fill and accent text. */
+notebook > header,
+notebook > header.top {
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+notebook > header.top > tabs > tab,
+stackswitcher > button {
+  min-height: 20px;
+  min-width: 52px;
+  padding: 12px;
+  margin: 0;
+  border: none;
+  border-radius: 4px 4px 0 0;
+  background-color: transparent;
+  box-shadow: inset 0 -1px @wmde_accent_text_color;
+  color: @wmde_component_fg_color;
+  outline: none;
+}
+
+notebook > header.top > tabs > tab:checked,
+stackswitcher > button:checked {
+  background-color: @wmde_tab_active_color;
+  box-shadow: inset 0 -4px @wmde_accent_text_color;
+  color: @wmde_accent_text_color;
+}
+
+notebook > header.top > tabs > tab:hover,
+notebook > header.top > tabs > tab:checked:hover,
+stackswitcher > button:hover,
+stackswitcher > button:checked:hover {
+  background-color: @wmde_tab_hover_color;
+  color: @wmde_accent_text_color;
+}
+
+notebook > header.top > tabs > tab:active,
+stackswitcher > button:active {
+  background-color: @wmde_tab_pressed_color;
+}
+
+/* Button text is regular, as in the rest of the stack. */
+button {
+  font-weight: normal;
+}
+
+/* Title bar: 39 high on the window background, no line under it. The window controls are
+ * 46 x 28 rectangles side by side, pinned to the top right corner: a light wash under the
+ * pointer, the close button red with a white glyph. GTK 3 spaces the buttons 6 apart with a
+ * box property CSS cannot reach; margins of -3 on both sides close that gap, and the bar
+ * keeps 3 of padding on the right for the last button's margin. */
+.titlebar:not(headerbar),
+headerbar,
+headerbar.default-decoration,
+.default-decoration.titlebar:not(headerbar) {
+  min-height: 39px;
+  padding: 0 3px 0 6px;
+  border-width: 0;
+  box-shadow: none;
+}
+
+.titlebar:not(headerbar) .title,
+headerbar .title {
+  margin-bottom: 7px;
+}
+
+headerbar button.titlebutton:not(.appmenu),
+.titlebar button.titlebutton:not(.appmenu),
+headerbar.default-decoration button.titlebutton,
+.default-decoration.titlebar:not(headerbar) button.titlebutton {
+  min-width: 46px;
+  min-height: 28px;
+  padding: 0;
+  margin: 0 -3px 11px -3px;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+headerbar button.titlebutton:not(.appmenu):hover,
+.titlebar button.titlebutton:not(.appmenu):hover {
+  background-color: alpha(@window_fg_color, 0.06);
+}
+
+headerbar button.titlebutton:not(.appmenu):active,
+.titlebar button.titlebutton:not(.appmenu):active {
+  background-color: alpha(@window_fg_color, 0.12);
+}
+
+headerbar button.titlebutton.close:hover,
+.titlebar button.titlebutton.close:hover {
+  background-color: #c42b1c;
+  color: white;
+}
+
+headerbar button.titlebutton.close:active,
+.titlebar button.titlebutton.close:active {
+  background-color: shade(#c42b1c, 0.82);
+  color: white;
+}

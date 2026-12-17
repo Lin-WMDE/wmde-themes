@@ -72,6 +72,38 @@ theme is derived from the white one by swapping the "outline `#151515` - white f
 badge icons outside those pairs stay unchanged. A shape from the `REQUIRED` list that is
 missing from a theme fails the build.
 
+## GTK themes
+
+Two GTK themes, installed to `/usr/share/themes/`: `WMDE` for the light mode and `WMDE-dark`
+for the dark one. The settings daemon picks the one matching the current mode and writes it to
+`org.gnome.desktop.interface gtk-theme`. Each theme has a `gtk-3.0` and a `gtk-4.0` directory
+and is built in three layers:
+
+| Layer | File | What it gives |
+|---|---|---|
+| Base | `adw-gtk3` or `adw-gtk3-dark` from `adw-gtk-theme` | every widget, colored from the libadwaita named colors |
+| Fallback colors | `colors-light.css`, `colors-dark.css` | the `wmde_*_color` names, baked from the palettes |
+| WMDE rules | `wmde.css` | menus, buttons, text fields, switches, progress bars, drop-downs, popovers, list rows, cards, tabs, title bar and window controls |
+
+The session writes the named colors of the current theme, the `wmde_*_color` ones included,
+into `~/.config/gtk-{3,4}.0/gtk.css`. A user stylesheet outranks a theme, so the fallback
+colors apply only while that file is missing. The theme itself carries no colors of its own.
+
+`WMDE-dark/gtk-*/gtk.css` and `gtk-dark.css` only import `WMDE/gtk-*/gtk-dark.css`: the rules
+live in one place. Both files are needed: while the color scheme is dark, GTK 4 looks only
+for `gtk-dark.css` in the theme directory and falls back to its built-in theme without it.
+
+`wmde.css` for GTK 4 also hands the accent and the window surfaces back to the named colors:
+adw-gtk3 pins them to libadwaita's own blue and grey through CSS variables.
+
+The theme rules run at theme priority, so a program's own CSS wins wherever it styles a
+widget itself. libadwaita applications ignore the GTK theme; for them the session imports
+`WMDE/gtk-4.0/libadwaita.css` from `~/.config/gtk-4.0/gtk.css`. That file restyles colors,
+corners, menus, buttons, drop-down fields, switches and text fields, and every rule in it
+starts at a node only libadwaita has (`toolbarview`, `dialog`), so plain GTK 4 programs,
+which read the same user stylesheet, are not touched by it. The window controls rule at its
+end depends on libadwaita's internal layout and names the version it was checked against.
+
 ## Editing
 
 Part of the data **is generated and must not be edited by hand**: the palettes, built-in themes,

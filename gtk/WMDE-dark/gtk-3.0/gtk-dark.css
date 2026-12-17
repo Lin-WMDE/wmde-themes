@@ -1,0 +1,3 @@
+/* WMDE-dark asked for its dark variant: the same dark WMDE. GTK 4 loads only this file
+ * while the color scheme is dark. */
+@import url("../../WMDE/gtk-3.0/gtk-dark.css");

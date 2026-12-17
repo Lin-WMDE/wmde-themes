@@ -1,0 +1,3 @@
+/* WMDE-dark: the dark variant of WMDE under its own name, for apps that read only the
+ * theme name. */
+@import url("../../WMDE/gtk-3.0/gtk-dark.css");
