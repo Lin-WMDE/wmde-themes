@@ -32,3 +32,14 @@
 @define-color wmde_tab_hover_color rgba(99, 99, 99, 0.3);
 @define-color wmde_tab_pressed_color rgba(99, 99, 99, 0.25);
 @define-color wmde_popup_hover_color #4f4f4f;
+@define-color wmde_check_bg_color rgba(44, 44, 44, 0.25);
+@define-color wmde_check_border_color #bebebe;
+@define-color wmde_check_hover_color rgba(30, 30, 30, 0.33);
+@define-color wmde_check_checked_hover_color #1474c0;
+@define-color wmde_radio_checked_hover_color #006cc2;
+@define-color wmde_slider_track_color #808080;
+@define-color wmde_slider_hover_ring_color rgba(255, 255, 255, 0.1);
+@define-color wmde_slider_drag_ring_color rgba(255, 255, 255, 0.2);
+@define-color wmde_scrollbar_thumb_color rgba(128, 128, 128, 0.7);
+@define-color wmde_scrollbar_trough_color rgba(44, 44, 44, 0.7);
+@define-color wmde_tooltip_bg_color #161616;

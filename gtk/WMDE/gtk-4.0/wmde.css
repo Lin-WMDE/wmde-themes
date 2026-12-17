@@ -270,6 +270,13 @@ spinbutton:focus-within {
   outline: none;
 }
 
+/* A field with an error keeps the destructive border in every state. */
+entry.error,
+entry.error:hover,
+entry.error:focus-within {
+  border-color: @wmde_destructive_bg_color;
+}
+
 entry > text > placeholder {
   color: alpha(currentColor, 0.7);
 }
@@ -293,7 +300,10 @@ switch:checked {
   background-color: @accent_bg_color;
 }
 
-switch > slider {
+switch > slider,
+switch:hover > slider,
+switch:active > slider,
+switch:checked > slider {
   min-width: 20px;
   min-height: 20px;
   margin: 0;
@@ -314,12 +324,266 @@ progressbar.horizontal > trough > progress {
   box-shadow: none;
 }
 
+progressbar.vertical > trough,
+progressbar.vertical > trough > progress {
+  min-width: 4px;
+}
+
 progressbar > trough {
   background-color: @wmde_window_divider_color;
 }
 
 progressbar > trough > progress {
   background-color: @accent_bg_color;
+}
+
+/* Check box and radio button: a 16 px box with a 1 px border, 4 px corners for the check box
+ * and a circle for the radio. Checked, it fills with the accent and the border goes; the
+ * radio's dot is 6 px. The label stands 8 px from a check box and 12 px from a radio. */
+checkbutton {
+  border-spacing: 8px;
+}
+
+checkbutton > check,
+checkbutton > radio {
+  min-width: 10px;
+  min-height: 10px;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid @wmde_check_border_color;
+  background-color: @wmde_check_bg_color;
+  background-image: none;
+  box-shadow: none;
+  -gtk-icon-size: 10px;
+}
+
+checkbutton > check {
+  border-radius: 4px;
+}
+
+checkbutton > radio {
+  margin-right: 4px;
+  border-radius: 100%;
+}
+
+checkbutton > check:not(:checked):not(:indeterminate):hover,
+checkbutton > radio:not(:checked):not(:indeterminate):hover {
+  background-color: @wmde_check_hover_color;
+  box-shadow: none;
+}
+
+checkbutton > check:not(:checked):not(:indeterminate):active,
+checkbutton > radio:not(:checked):not(:indeterminate):active {
+  background-color: @wmde_check_hover_color;
+  box-shadow: none;
+}
+
+checkbutton > check:checked,
+checkbutton > check:indeterminate,
+checkbutton > radio:checked,
+checkbutton > radio:indeterminate {
+  border-color: @accent_bg_color;
+  background-color: @accent_bg_color;
+  color: @accent_fg_color;
+}
+
+checkbutton > check:checked:hover,
+checkbutton > check:indeterminate:hover {
+  border-color: @wmde_check_checked_hover_color;
+  background-color: @wmde_check_checked_hover_color;
+  background-image: none;
+}
+
+checkbutton > radio:checked:hover,
+checkbutton > radio:indeterminate:hover {
+  border-color: @wmde_radio_checked_hover_color;
+  background-color: @wmde_radio_checked_hover_color;
+}
+
+checkbutton > check:checked:active,
+checkbutton > check:indeterminate:active,
+checkbutton > radio:checked:active,
+checkbutton > radio:indeterminate:active {
+  background-image: none;
+}
+
+checkbutton > radio:checked,
+checkbutton > radio:checked:hover,
+checkbutton > radio:checked:active {
+  -gtk-icon-source: none;
+  background-image: radial-gradient(circle, @accent_fg_color 2.5px, transparent 3.5px);
+}
+
+checkbutton > check:disabled,
+checkbutton > radio:disabled {
+  filter: opacity(0.5);
+}
+
+/* Slider: a 4 px track with round ends, the accent up to the value and the slider track
+ * after it; a 20 x 20 accent handle with 5 px corners. Under the pointer a 3 px ring
+ * surrounds the handle, stronger while it is dragged. */
+scale.horizontal {
+  padding: 11px 13px;
+}
+
+scale.vertical {
+  padding: 13px 11px;
+}
+
+scale > trough,
+scale:hover > trough,
+scale:active > trough {
+  border-radius: 2px;
+  background-color: @wmde_slider_track_color;
+  box-shadow: none;
+}
+
+scale.horizontal > trough {
+  min-height: 4px;
+}
+
+scale.vertical > trough {
+  min-width: 4px;
+}
+
+scale > trough > highlight,
+scale:hover > trough > highlight,
+scale:active > trough > highlight {
+  border-radius: 2px;
+  background-color: @accent_bg_color;
+  background-image: none;
+}
+
+scale > trough > slider,
+scale:hover > trough > slider,
+scale:active > trough > slider {
+  min-width: 20px;
+  min-height: 20px;
+  border: none;
+  border-radius: 5px;
+  background-color: @accent_bg_color;
+  box-shadow: none;
+}
+
+scale.horizontal > trough > slider {
+  margin: -8px -10px;
+}
+
+scale.vertical > trough > slider {
+  margin: -10px -8px;
+}
+
+scale:hover > trough > slider {
+  box-shadow: 0 0 0 3px @wmde_slider_hover_ring_color;
+}
+
+scale:active > trough > slider {
+  box-shadow: 0 0 0 3px @wmde_slider_drag_ring_color;
+}
+
+scale.marks-before:not(.marks-after) > trough > slider,
+scale.marks-after:not(.marks-before) > trough > slider {
+  transform: none;
+  border-radius: 5px;
+}
+
+scale:disabled > trough > slider {
+  box-shadow: none;
+}
+
+/* Frames and separators: 1 px lines of the window divider; a frame has 4 px corners. */
+frame,
+.frame {
+  border: 1px solid @wmde_window_divider_color;
+}
+
+frame {
+  border-radius: 4px;
+}
+
+separator {
+  min-width: 1px;
+  min-height: 1px;
+  background: @wmde_window_divider_color;
+}
+
+popover separator {
+  background: @wmde_component_divider_color;
+}
+
+/* Scroll bars: an 8 px track of the scroll bar trough with an 8 px thumb on it, both with
+ * round ends, flush with the edge; a vertical one keeps 8 px from both ends. Overlay
+ * scroll bars look the same while they show. */
+scrollbar,
+scrollbar.overlay-indicator {
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+
+scrollbar > range > trough,
+scrollbar.overlay-indicator > range > trough,
+scrollbar.overlay-indicator.hovering > range > trough,
+scrollbar.overlay-indicator:not(.hovering) > range > trough {
+  min-width: 8px;
+  min-height: 8px;
+  margin: 0;
+  border-radius: 4px;
+  outline: none;
+  background-color: @wmde_scrollbar_trough_color;
+}
+
+scrollbar.vertical > range > trough,
+scrollbar.overlay-indicator.vertical > range > trough,
+scrollbar.overlay-indicator.vertical:not(.hovering) > range > trough {
+  margin: 8px 0;
+}
+
+scrollbar.horizontal > range > trough,
+scrollbar.overlay-indicator.horizontal > range > trough,
+scrollbar.overlay-indicator.horizontal:not(.hovering) > range > trough {
+  margin: 0;
+}
+
+scrollbar > range > trough > slider,
+scrollbar > range > trough > slider:hover,
+scrollbar > range > trough > slider:active,
+scrollbar.overlay-indicator > range > trough > slider,
+scrollbar.overlay-indicator:not(.hovering) > range > trough > slider {
+  margin: 0;
+  border: none;
+  border-radius: 4px;
+  outline: none;
+  background-clip: border-box;
+  background-color: @wmde_scrollbar_thumb_color;
+}
+
+scrollbar.vertical > range > trough > slider,
+scrollbar.overlay-indicator.vertical > range > trough > slider,
+scrollbar.overlay-indicator.vertical.hovering > range > trough > slider,
+scrollbar.overlay-indicator.vertical:not(.hovering) > range > trough > slider {
+  min-width: 8px;
+  min-height: 40px;
+}
+
+scrollbar.horizontal > range > trough > slider,
+scrollbar.overlay-indicator.horizontal > range > trough > slider,
+scrollbar.overlay-indicator.horizontal.hovering > range > trough > slider,
+scrollbar.overlay-indicator.horizontal:not(.hovering) > range > trough > slider {
+  min-width: 40px;
+  min-height: 8px;
+}
+
+/* Tooltips: the tooltip fill, 8 px corners and padding, no border or shadow. */
+tooltip,
+tooltip.background {
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  box-shadow: none;
+  background-color: @wmde_tooltip_bg_color;
+  color: @window_fg_color;
 }
 
 /* Drop-down field: flat, no border, 8 px corners. Under the pointer it takes the flat

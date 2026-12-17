@@ -6,9 +6,11 @@
  * libadwaita has - toolbarview (AdwToolbarView) or dialog (AdwDialog, AdwAlertDialog) -
  * and plain programs, which get the same look from the WMDE theme, stay untouched.
  * Popovers and menus live under the widget that owns them, so they are reached the same way.
+ * Tooltips are the one exception, see their rule.
  *
- * Only colors, corners, menus, buttons and text fields are restyled. Sizes are left to
- * libadwaita: its adaptive layouts are computed from them. Buttons that carry a look of
+ * Sizes of buttons, rows and containers are left to libadwaita: its adaptive layouts are
+ * computed from them. Small controls - check boxes, radio buttons, sliders, progress bars,
+ * scroll bars - take the WMDE sizes. Buttons that carry a look of
  * their own (.circular, .pill, .suggested-action, .destructive-action, .osd, .opaque)
  * keep libadwaita's. */
 
@@ -246,6 +248,245 @@ dialog switch > slider {
   border-radius: 0;
   background-color: @wmde_switch_knob_color;
   box-shadow: none;
+}
+
+/* Check box and radio button: a 16 px box with a 1 px border, 4 px corners for the check box
+ * and a circle for the radio; checked, an accent fill with a 6 px dot in the radio. The
+ * label stands 8 px from a check box and 12 px from a radio. */
+toolbarview checkbutton,
+dialog checkbutton {
+  border-spacing: 8px;
+}
+
+toolbarview checkbutton > check,
+toolbarview checkbutton > radio,
+dialog checkbutton > check,
+dialog checkbutton > radio {
+  min-width: 10px;
+  min-height: 10px;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid @wmde_check_border_color;
+  background-color: @wmde_check_bg_color;
+  background-image: none;
+  box-shadow: none;
+  -gtk-icon-size: 10px;
+}
+
+toolbarview checkbutton > check,
+dialog checkbutton > check {
+  border-radius: 4px;
+}
+
+toolbarview checkbutton > radio,
+dialog checkbutton > radio {
+  margin-right: 4px;
+  border-radius: 100%;
+}
+
+toolbarview checkbutton > check:hover,
+toolbarview checkbutton > radio:hover,
+dialog checkbutton > check:hover,
+dialog checkbutton > radio:hover {
+  background-color: @wmde_check_hover_color;
+}
+
+toolbarview checkbutton > check:checked,
+toolbarview checkbutton > check:indeterminate,
+toolbarview checkbutton > radio:checked,
+toolbarview checkbutton > radio:indeterminate,
+dialog checkbutton > check:checked,
+dialog checkbutton > check:indeterminate,
+dialog checkbutton > radio:checked,
+dialog checkbutton > radio:indeterminate {
+  border-color: @accent_bg_color;
+  background-color: @accent_bg_color;
+  color: @accent_fg_color;
+}
+
+toolbarview checkbutton > check:checked:hover,
+toolbarview checkbutton > check:indeterminate:hover,
+dialog checkbutton > check:checked:hover,
+dialog checkbutton > check:indeterminate:hover {
+  border-color: @wmde_check_checked_hover_color;
+  background-color: @wmde_check_checked_hover_color;
+}
+
+toolbarview checkbutton > radio:checked:hover,
+toolbarview checkbutton > radio:indeterminate:hover,
+dialog checkbutton > radio:checked:hover,
+dialog checkbutton > radio:indeterminate:hover {
+  border-color: @wmde_radio_checked_hover_color;
+  background-color: @wmde_radio_checked_hover_color;
+}
+
+toolbarview checkbutton > radio:checked,
+dialog checkbutton > radio:checked {
+  -gtk-icon-source: none;
+  background-image: radial-gradient(circle, @accent_fg_color 2.5px, transparent 3.5px);
+}
+
+/* Slider: a 4 px track, the accent up to the value; a 20 x 20 accent handle with 5 px
+ * corners and a 3 px ring under the pointer, stronger while dragged. */
+toolbarview scale > trough,
+dialog scale > trough {
+  border-radius: 2px;
+  background-color: @wmde_slider_track_color;
+  box-shadow: none;
+}
+
+toolbarview scale.horizontal > trough,
+dialog scale.horizontal > trough {
+  min-height: 4px;
+}
+
+toolbarview scale.vertical > trough,
+dialog scale.vertical > trough {
+  min-width: 4px;
+}
+
+toolbarview scale > trough > highlight,
+dialog scale > trough > highlight {
+  border-radius: 2px;
+  background-color: @accent_bg_color;
+  background-image: none;
+}
+
+toolbarview scale > trough > slider,
+dialog scale > trough > slider {
+  min-width: 20px;
+  min-height: 20px;
+  border-radius: 5px;
+  background-color: @accent_bg_color;
+  box-shadow: none;
+  transform: none;
+}
+
+toolbarview scale.horizontal > trough > slider,
+dialog scale.horizontal > trough > slider {
+  margin: -8px -10px;
+}
+
+toolbarview scale.vertical > trough > slider,
+dialog scale.vertical > trough > slider {
+  margin: -10px -8px;
+}
+
+toolbarview scale:hover > trough > slider,
+dialog scale:hover > trough > slider {
+  box-shadow: 0 0 0 3px @wmde_slider_hover_ring_color;
+}
+
+toolbarview scale:active > trough > slider,
+dialog scale:active > trough > slider {
+  box-shadow: 0 0 0 3px @wmde_slider_drag_ring_color;
+}
+
+/* Progress bar: a 4 px square bar in the accent over a track of the window divider. */
+toolbarview progressbar > trough,
+toolbarview progressbar > trough > progress,
+dialog progressbar > trough,
+dialog progressbar > trough > progress {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+toolbarview progressbar.horizontal > trough,
+toolbarview progressbar.horizontal > trough > progress,
+dialog progressbar.horizontal > trough,
+dialog progressbar.horizontal > trough > progress {
+  min-height: 4px;
+}
+
+toolbarview progressbar > trough,
+dialog progressbar > trough {
+  background-color: @wmde_window_divider_color;
+}
+
+toolbarview progressbar > trough > progress,
+dialog progressbar > trough > progress {
+  background-color: @accent_bg_color;
+}
+
+/* Frames and separators: 1 px lines of the window divider; a frame has 4 px corners. */
+toolbarview frame,
+toolbarview .frame,
+dialog frame,
+dialog .frame {
+  border: 1px solid @wmde_window_divider_color;
+}
+
+toolbarview frame,
+dialog frame {
+  border-radius: 4px;
+}
+
+toolbarview separator:not(.spacer),
+dialog separator:not(.spacer) {
+  background: @wmde_window_divider_color;
+}
+
+toolbarview popover separator:not(.spacer),
+dialog popover separator:not(.spacer) {
+  background: @wmde_component_divider_color;
+}
+
+/* Scroll bars: an 8 px track with an 8 px thumb, round ends, flush with the edge, 8 px
+ * from both ends of a vertical one; the same while an overlay scroll bar shows. */
+toolbarview scrollbar > range > trough,
+dialog scrollbar > range > trough {
+  min-width: 8px;
+  min-height: 8px;
+  margin: 0;
+  border-radius: 4px;
+  outline: none;
+  background-color: @wmde_scrollbar_trough_color;
+}
+
+toolbarview scrollbar.vertical > range > trough,
+dialog scrollbar.vertical > range > trough {
+  margin: 8px 0;
+}
+
+toolbarview scrollbar > range > trough > slider,
+dialog scrollbar > range > trough > slider {
+  margin: 0;
+  border: none;
+  border-radius: 4px;
+  outline: none;
+  background-clip: border-box;
+  background-color: @wmde_scrollbar_thumb_color;
+}
+
+toolbarview scrollbar.vertical > range > trough > slider,
+dialog scrollbar.vertical > range > trough > slider {
+  min-width: 8px;
+  min-height: 40px;
+}
+
+toolbarview scrollbar.horizontal > range > trough > slider,
+dialog scrollbar.horizontal > range > trough > slider {
+  min-width: 40px;
+  min-height: 8px;
+}
+
+/* Text fields with an error keep the destructive border. */
+toolbarview entry.error,
+dialog entry.error {
+  border-color: @wmde_destructive_bg_color;
+}
+
+/* Tooltips: the tooltip fill, 8 px corners and padding, no border or shadow. A tooltip is
+ * a window of its own with no libadwaita node above it, so this one rule reaches every
+ * GTK 4 program; plain ones get the same values from the WMDE theme. */
+tooltip,
+tooltip.background {
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  box-shadow: none;
+  background-color: @wmde_tooltip_bg_color;
+  color: @window_fg_color;
 }
 
 /* Fragile: libadwaita 1.10 internals. libadwaita draws each window control as a circle on

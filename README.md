@@ -83,7 +83,7 @@ and is built in three layers:
 |---|---|---|
 | Base | `adw-gtk3` or `adw-gtk3-dark` from `adw-gtk-theme` | every widget, colored from the libadwaita named colors |
 | Fallback colors | `colors-light.css`, `colors-dark.css` | the `wmde_*_color` names, baked from the palettes |
-| WMDE rules | `wmde.css` | menus, buttons, text fields, switches, progress bars, drop-downs, popovers, list rows, cards, tabs, title bar and window controls |
+| WMDE rules | `wmde.css` | menus, buttons, text fields, check boxes, radio buttons, switches, sliders, progress bars, drop-downs, popovers, list rows, cards, frames, separators, scroll bars, tooltips, tabs, title bar and window controls |
 
 The session writes the named colors of the current theme, the `wmde_*_color` ones included,
 into `~/.config/gtk-{3,4}.0/gtk.css`. A user stylesheet outranks a theme, so the fallback
@@ -99,10 +99,15 @@ adw-gtk3 pins them to libadwaita's own blue and grey through CSS variables.
 The theme rules run at theme priority, so a program's own CSS wins wherever it styles a
 widget itself. libadwaita applications ignore the GTK theme; for them the session imports
 `WMDE/gtk-4.0/libadwaita.css` from `~/.config/gtk-4.0/gtk.css`. That file restyles colors,
-corners, menus, buttons, drop-down fields, switches and text fields, and every rule in it
-starts at a node only libadwaita has (`toolbarview`, `dialog`), so plain GTK 4 programs,
-which read the same user stylesheet, are not touched by it. The window controls rule at its
-end depends on libadwaita's internal layout and names the version it was checked against.
+corners, menus, buttons, drop-down fields, text fields and the small controls - check boxes,
+radio buttons, switches, sliders, progress bars, frames, separators, scroll bars - and every
+rule in it starts at a node only libadwaita has (`toolbarview`, `dialog`), so plain GTK 4
+programs, which read the same user stylesheet, are not touched by it. Tooltips are the
+exception: a tooltip is a window of its own with no such node above it, so that one rule
+reaches every GTK 4 program, with the values the theme gives them anyway. libadwaita does
+not read the theme's fallback colors either: in its programs the `wmde_*_color` names come
+only from the user stylesheet. The window controls rule at the end of the file depends on
+libadwaita's internal layout and names the version it was checked against.
 
 ## Editing
 

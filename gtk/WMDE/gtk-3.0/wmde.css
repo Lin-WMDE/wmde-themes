@@ -300,6 +300,13 @@ spinbutton:not(.vertical):focus {
   box-shadow: none;
 }
 
+/* A field with an error keeps the destructive border in every state. */
+entry.error,
+entry.error:hover,
+entry.error:focus {
+  border-color: @wmde_destructive_bg_color;
+}
+
 spinbutton button {
   border-radius: 0;
 }
@@ -319,7 +326,14 @@ switch:checked {
   background-color: @accent_bg_color;
 }
 
-switch slider {
+/* adw-gtk3 whitens the knob under the pointer, when on and in a title bar out of focus. */
+switch slider,
+switch:hover slider,
+switch:checked > slider,
+headerbar switch:backdrop slider,
+headerbar switch:backdrop:checked > slider,
+.titlebar switch:backdrop slider,
+.titlebar switch:backdrop:checked > slider {
   min-width: 20px;
   min-height: 20px;
   margin: 0;
@@ -340,12 +354,289 @@ progressbar.horizontal progress {
   box-shadow: none;
 }
 
+progressbar.vertical trough,
+progressbar.vertical progress {
+  min-width: 4px;
+}
+
 progressbar trough {
   background-color: @wmde_window_divider_color;
 }
 
 progressbar progress {
   background-color: @accent_bg_color;
+}
+
+/* Check box and radio button: a 16 px box with a 1 px border, 4 px corners for the check box
+ * and a circle for the radio. Checked, it fills with the accent and the border goes; the
+ * radio's dot is 6 px. The label stands 8 px from a check box and 12 px from a radio. */
+checkbutton check,
+radiobutton radio,
+treeview.view check,
+treeview.view radio {
+  min-width: 14px;
+  min-height: 14px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid @wmde_check_border_color;
+  background-clip: border-box;
+  background-color: @wmde_check_bg_color;
+  background-image: none;
+  box-shadow: none;
+  -gtk-icon-transform: scale(0.86);
+}
+
+checkbutton check:dir(ltr) {
+  margin-right: 8px;
+}
+
+checkbutton check:dir(rtl) {
+  margin-left: 8px;
+}
+
+radiobutton radio:dir(ltr) {
+  margin-right: 12px;
+}
+
+radiobutton radio:dir(rtl) {
+  margin-left: 12px;
+}
+
+checkbutton check:only-child,
+radiobutton radio:only-child {
+  margin: 0;
+}
+
+checkbutton check,
+treeview.view check {
+  border-radius: 4px;
+}
+
+radiobutton radio,
+treeview.view radio {
+  border-radius: 100%;
+}
+
+checkbutton check:hover:not(:checked):not(:indeterminate),
+radiobutton radio:hover:not(:checked):not(:indeterminate),
+checkbutton check:active:not(:checked):not(:indeterminate),
+radiobutton radio:active:not(:checked):not(:indeterminate) {
+  border-color: @wmde_check_border_color;
+  background-color: @wmde_check_hover_color;
+}
+
+checkbutton check:checked,
+checkbutton check:indeterminate,
+radiobutton radio:checked,
+radiobutton radio:indeterminate,
+treeview.view check:checked,
+treeview.view radio:checked {
+  border-color: @accent_bg_color;
+  background-color: @accent_bg_color;
+  background-image: none;
+  color: @accent_fg_color;
+}
+
+checkbutton check:checked:hover,
+checkbutton check:indeterminate:hover {
+  border-color: @wmde_check_checked_hover_color;
+  background-color: @wmde_check_checked_hover_color;
+}
+
+radiobutton radio:checked:hover,
+radiobutton radio:indeterminate:hover {
+  border-color: @wmde_radio_checked_hover_color;
+  background-color: @wmde_radio_checked_hover_color;
+}
+
+/* adw-gtk3's bullet is an 8 px dot in a 14 px icon; three quarters of it is the 6 px dot. */
+radiobutton radio:checked,
+treeview.view radio:checked {
+  -gtk-icon-transform: scale(0.75);
+}
+
+checkbutton check:disabled,
+radiobutton radio:disabled {
+  opacity: 0.5;
+}
+
+/* Slider: a 4 px track with round ends, the accent up to the value and the slider track
+ * after it; a 20 x 20 accent handle with 5 px corners. Under the pointer a 3 px ring
+ * surrounds the handle, stronger while it is dragged. */
+scale.horizontal {
+  padding: 11px 13px;
+}
+
+scale.vertical {
+  padding: 13px 11px;
+}
+
+scale trough,
+scale trough:disabled {
+  border: none;
+  border-radius: 2px;
+  background-color: @wmde_slider_track_color;
+  box-shadow: none;
+}
+
+scale.horizontal trough {
+  min-height: 4px;
+}
+
+scale.vertical trough {
+  min-width: 4px;
+}
+
+scale highlight,
+scale highlight:disabled {
+  border: none;
+  border-radius: 2px;
+  background-color: @accent_bg_color;
+}
+
+/* adw-gtk3 draws the slider of a scale with marks as a picture through selectors with up
+ * to six classes and states; the repeated class outranks all of them. */
+scale slider,
+scale slider:hover,
+scale slider:active,
+scale slider:backdrop,
+scale slider:disabled,
+scale slider:backdrop:disabled,
+scale.marks-before.marks-before.marks-before.marks-before.marks-before.marks-before.marks-before slider,
+scale.marks-after.marks-after.marks-after.marks-after.marks-after.marks-after.marks-after slider {
+  min-width: 20px;
+  min-height: 20px;
+  border: none;
+  border-radius: 5px;
+  background-color: @accent_bg_color;
+  background-image: none;
+  box-shadow: none;
+}
+
+scale.horizontal slider,
+scale.horizontal.marks-before.marks-before.marks-before.marks-before.marks-before.marks-before.marks-before slider,
+scale.horizontal.marks-after.marks-after.marks-after.marks-after.marks-after.marks-after.marks-after slider {
+  margin: -8px -10px;
+}
+
+scale.vertical slider,
+scale.vertical.marks-before.marks-before.marks-before.marks-before.marks-before.marks-before.marks-before slider,
+scale.vertical.marks-after.marks-after.marks-after.marks-after.marks-after.marks-after.marks-after slider {
+  margin: -10px -8px;
+}
+
+scale:hover slider,
+scale.marks-before.marks-before.marks-before.marks-before.marks-before.marks-before.marks-before:hover slider,
+scale.marks-after.marks-after.marks-after.marks-after.marks-after.marks-after.marks-after:hover slider {
+  box-shadow: 0 0 0 3px @wmde_slider_hover_ring_color;
+}
+
+scale:hover slider:active,
+scale.marks-before.marks-before.marks-before.marks-before.marks-before.marks-before.marks-before:hover slider:active,
+scale.marks-after.marks-after.marks-after.marks-after.marks-after.marks-after.marks-after:hover slider:active {
+  box-shadow: 0 0 0 3px @wmde_slider_drag_ring_color;
+}
+
+/* Frames and separators: 1 px lines of the window divider; a frame has 4 px corners. */
+frame > border,
+.frame {
+  border: 1px solid @wmde_window_divider_color;
+}
+
+frame > border {
+  border-radius: 4px;
+}
+
+separator {
+  min-width: 1px;
+  min-height: 1px;
+  background: @wmde_window_divider_color;
+}
+
+popover separator {
+  background: @wmde_component_divider_color;
+}
+
+/* Scroll bars: an 8 px track of the scroll bar trough with an 8 px thumb on it, both with
+ * round ends, flush with the edge; a vertical one keeps 8 px from both ends. Overlay
+ * scroll bars look the same while they show. */
+scrollbar,
+scrollbar.overlay-indicator:not(.dragging):not(.hovering),
+scrollbar.overlay-indicator.dragging,
+scrollbar.overlay-indicator.hovering {
+  border: none;
+  background-color: transparent;
+  opacity: 1;
+}
+
+scrollbar trough {
+  min-width: 8px;
+  min-height: 8px;
+  margin: 0;
+  border: none;
+  border-radius: 4px;
+  background-color: @wmde_scrollbar_trough_color;
+}
+
+scrollbar.vertical trough {
+  margin: 8px 0;
+}
+
+scrollbar slider,
+scrollbar slider:hover,
+scrollbar slider:hover:active,
+scrollbar.overlay-indicator:not(.dragging):not(.hovering) slider,
+scrollbar.overlay-indicator:not(.dragging):not(.hovering).horizontal slider,
+scrollbar.overlay-indicator:not(.dragging):not(.hovering).vertical slider {
+  margin: 0;
+  border: none;
+  border-radius: 4px;
+  background-clip: border-box;
+  background-color: @wmde_scrollbar_thumb_color;
+}
+
+scrollbar.vertical slider,
+scrollbar.overlay-indicator:not(.dragging):not(.hovering).vertical slider {
+  min-width: 8px;
+  min-height: 40px;
+}
+
+scrollbar.horizontal slider,
+scrollbar.overlay-indicator:not(.dragging):not(.hovering).horizontal slider {
+  min-width: 40px;
+  min-height: 8px;
+}
+
+treeview ~ scrollbar.vertical {
+  margin-top: 0;
+  border-top: none;
+}
+
+/* Tooltips: the tooltip fill, 8 px corners and padding, no border or shadow. GTK 3 keeps
+ * 6 px around a tooltip's content by itself and ignores the tooltip's own padding; the box
+ * inside adds the other 2. */
+tooltip,
+tooltip.background {
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  box-shadow: none;
+  text-shadow: none;
+  background-color: @wmde_tooltip_bg_color;
+}
+
+tooltip * {
+  padding: 0;
+  color: @window_fg_color;
+}
+
+tooltip > box {
+  padding: 2px;
+}
+
+tooltip.csd decoration {
+  border-radius: 8px;
+  box-shadow: none;
 }
 
 /* Drop-down field: flat, no border, 8 px corners. Under the pointer it takes the flat
