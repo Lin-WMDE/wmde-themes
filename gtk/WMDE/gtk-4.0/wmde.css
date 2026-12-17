@@ -575,6 +575,12 @@ scrollbar.overlay-indicator.horizontal:not(.hovering) > range > trough > slider 
   min-height: 8px;
 }
 
+/* The corner where two scroll bars meet stays empty, as between the stack's rails. */
+scrolledwindow > junction {
+  border-image: none;
+  background: none;
+}
+
 /* Tooltips: the tooltip fill, 8 px corners and padding, no border or shadow. */
 tooltip,
 tooltip.background {
@@ -693,6 +699,18 @@ columnview > listview > row:selected:hover,
 columnview > listview > row:selected:active {
   background-color: @wmde_component_hover_color;
   color: inherit;
+}
+
+/* Rich lists, rows that carry controls: padded as the stack pads a list item, 8 above and below
+ * and 24 at the sides, so that a program adds no padding of its own. */
+.rich-list > row {
+  min-height: 32px;
+  padding: 8px 24px;
+}
+
+.rich-list > header {
+  padding-left: 24px;
+  padding-right: 24px;
 }
 
 /* Sidebars: the stack's sidebar rows have 2 px corners and lie on the window. */

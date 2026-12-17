@@ -612,6 +612,12 @@ treeview ~ scrollbar.vertical {
   border-top: none;
 }
 
+/* The corner where two scroll bars meet stays empty, as between the stack's rails. */
+scrolledwindow junction {
+  border-image: none;
+  background: none;
+}
+
 /* Tooltips: the tooltip fill, 8 px corners and padding, no border or shadow. GTK 3 keeps
  * 6 px around a tooltip's content by itself and ignores the tooltip's own padding; the box
  * inside adds the other 2. */
@@ -686,6 +692,13 @@ treeview.view:selected,
 treeview.view:selected:focus {
   background-color: @wmde_component_hover_color;
   color: @wmde_component_fg_color;
+}
+
+/* Rich lists, rows that carry controls: padded as the stack pads a list item, 8 above and below
+ * and 24 at the sides, so that a program adds no padding of its own. */
+.rich-list > row {
+  min-height: 32px;
+  padding: 8px 24px;
 }
 
 /* Sidebars: the stack's sidebar rows have 2 px corners and lie on the window. */
