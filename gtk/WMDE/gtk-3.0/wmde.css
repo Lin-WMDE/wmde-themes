@@ -723,7 +723,7 @@ list.boxed-list {
 }
 
 list.boxed-list row {
-  border-bottom: 1px solid @wmde_component_divider_color;
+  border-bottom: 1px solid @wmde_window_divider_color;
 }
 
 list.boxed-list row:last-child {

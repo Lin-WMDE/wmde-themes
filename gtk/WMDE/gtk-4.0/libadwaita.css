@@ -185,7 +185,7 @@ dialog spinbutton:focus-within {
   outline: none;
 }
 
-/* Cards and boxed lists: 4 px corners, no shadow, dividers in the component divider. */
+/* Cards and boxed lists: 4 px corners, no shadow, dividers in the window divider. */
 toolbarview .card,
 toolbarview list.boxed-list,
 dialog .card,
@@ -208,7 +208,16 @@ dialog list.boxed-list > row:last-child {
 
 toolbarview list.boxed-list > row,
 dialog list.boxed-list > row {
-  border-bottom-color: @wmde_component_divider_color;
+  border-bottom-color: @wmde_window_divider_color;
+}
+
+toolbarview list.separators:not(.horizontal) > row:not(.separator),
+toolbarview list:not(.horizontal) row.separator,
+toolbarview listview.separators:not(.horizontal) > row:not(.separator),
+dialog list.separators:not(.horizontal) > row:not(.separator),
+dialog list:not(.horizontal) row.separator,
+dialog listview.separators:not(.horizontal) > row:not(.separator) {
+  border-bottom-color: @wmde_window_divider_color;
 }
 
 /* Button text is regular, as in the rest of the stack. */

@@ -724,7 +724,7 @@ columnview > listview > row:selected:active {
 }
 
 /* Cards and boxed lists: a fill one layer up, no border or shadow, 4 px corners,
- * 1 px dividers between rows. */
+ * 1 px dividers between rows in the window divider, as the stack's list column draws them. */
 .card,
 list.boxed-list,
 listview.boxed-list {
@@ -735,11 +735,26 @@ listview.boxed-list {
 }
 
 list.boxed-list > row {
-  border-bottom: 1px solid @wmde_component_divider_color;
+  border-bottom: 1px solid @wmde_window_divider_color;
 }
 
 list.boxed-list > row:last-child {
   border-bottom: none;
+}
+
+/* A list's own separators between rows take the same line. */
+listview:not(.horizontal) row.separator,
+listview.separators:not(.horizontal) > row:not(.separator),
+list:not(.horizontal) row.separator,
+list.separators:not(.horizontal) > row:not(.separator) {
+  border-bottom-color: @wmde_window_divider_color;
+}
+
+listview.horizontal row.separator,
+listview.separators.horizontal > row:not(.separator),
+list.horizontal row.separator,
+list.separators.horizontal > row:not(.separator) {
+  border-left-color: @wmde_window_divider_color;
 }
 
 /* Tabs (GtkNotebook on top, GtkStackSwitcher): flat, 44 high, 12 padding, at least 76
