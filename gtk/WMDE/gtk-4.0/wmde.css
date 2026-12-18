@@ -2,13 +2,17 @@
  * sizes are those of the WMDE stack at 100 % scale. */
 
 /* adw-gtk3's tweaks pin the accent and two surfaces to libadwaita's own values; give them
- * back to the named colors, which carry the WMDE palette. The window is rounded on 4. */
+ * back to the named colors, which carry the WMDE palette. The window is rounded on 4.
+ * adw-gtk3 draws .monospace from two variables that only libadwaita sets at run time; without
+ * them a plain GTK 4 program shows .monospace text in the proportional font. */
 :root {
   --accent-bg-color: @accent_bg_color;
   --accent-fg-color: @accent_fg_color;
   --window-bg-color: @window_bg_color;
   --headerbar-bg-color: @headerbar_bg_color;
   --window-radius: 4px;
+  --monospace-font-family: monospace;
+  --monospace-font-size: 1em;
 }
 
 /* Menus: popover menus of menu bars, context menus and menu buttons.
