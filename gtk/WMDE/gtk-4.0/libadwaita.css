@@ -99,6 +99,64 @@ dialog menubar > item:selected {
   color: inherit;
 }
 
+/* Drop-down lists (GtkDropDown, AdwComboRow) are menus: the menu surface, rows 28 high with
+ * the text 30 from the outer edge, lit border to border under the pointer. The chosen row has
+ * no fill of its own; its check is in the accent text color, after the text. */
+toolbarview row.combo popover > contents,
+dialog row.combo popover > contents {
+  margin: 0;
+  padding: 0;
+  border-radius: 2px;
+  border: 1px solid @wmde_component_divider_color;
+  background-color: @wmde_component_bg_color;
+  color: @wmde_component_fg_color;
+  box-shadow: none;
+}
+
+toolbarview dropdown popover.menu,
+toolbarview row.combo popover,
+toolbarview popover.menu listview,
+toolbarview row.combo popover listview,
+dialog dropdown popover.menu,
+dialog row.combo popover,
+dialog popover.menu listview,
+dialog row.combo popover listview {
+  padding: 0;
+}
+
+toolbarview popover.menu listview > row,
+toolbarview row.combo popover listview > row,
+dialog popover.menu listview > row,
+dialog row.combo popover listview > row {
+  min-height: 28px;
+  margin: 0;
+  padding: 0 8px 0 29px;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+toolbarview popover.menu listview > row:selected,
+toolbarview row.combo popover listview > row:selected,
+dialog popover.menu listview > row:selected,
+dialog row.combo popover listview > row:selected {
+  background-color: transparent;
+  color: inherit;
+}
+
+toolbarview popover.menu listview > row:hover,
+toolbarview row.combo popover listview > row:hover,
+dialog popover.menu listview > row:hover,
+dialog row.combo popover listview > row:hover {
+  background-color: @wmde_component_hover_color;
+}
+
+toolbarview popover.menu listview > row image,
+toolbarview row.combo popover listview > row image,
+dialog popover.menu listview > row image,
+dialog row.combo popover listview > row image {
+  color: @wmde_accent_text_color;
+}
+
 /* Popovers that are not menus: 1 px divider border, 4 px corners, no shadow. */
 toolbarview popover:not(.menu) > contents,
 dialog popover:not(.menu) > contents {

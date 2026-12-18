@@ -612,14 +612,13 @@ combobox > button:checked {
   background-color: @wmde_flat_pressed_color;
 }
 
-/* The open list: component fill, 8 px corners, no border or shadow, square rows edge to
- * edge; hovered and selected rows take the popup hover fill, the selected one accent text. */
-dropdown popover.menu > contents,
-combobox popover.menu > contents {
-  border: none;
-  border-radius: 8px;
-}
-
+/* The open list is a menu: it takes the menu surface above (2 px corners, 1 px border, no
+ * gap between the border and the rows). Rows are 28 high with the text 30 from the outer
+ * edge, where a menu's icon column ends, and are lit border to border under the pointer. The
+ * chosen row has no fill of its own; its check is in the accent text color. GtkDropDown puts
+ * the check after the text, at the right, and CSS cannot move it. */
+dropdown popover.menu,
+combobox popover.menu,
 dropdown popover.menu listview,
 combobox popover.menu listview {
   padding: 0;
@@ -629,19 +628,27 @@ dropdown popover.menu listview > row,
 combobox popover.menu listview > row {
   min-height: 28px;
   margin: 0;
-  padding: 0 8px;
+  padding: 0 8px 0 29px;
   border-radius: 0;
 }
 
-dropdown popover.menu listview > row:hover,
 dropdown popover.menu listview > row:selected,
-combobox popover.menu listview > row:hover,
 combobox popover.menu listview > row:selected {
-  background-color: @wmde_popup_hover_color;
+  background-color: transparent;
+  color: inherit;
 }
 
-dropdown popover.menu listview > row:selected,
-combobox popover.menu listview > row:selected {
+/* The list's selection follows the pointer, so a hovered row is also selected; adw-gtk3 lights
+ * it through popover.menu listview > row:hover:selected.activatable. */
+dropdown popover.menu listview > row:hover,
+dropdown popover.menu listview > row:hover:selected.activatable,
+combobox popover.menu listview > row:hover,
+combobox popover.menu listview > row:hover:selected.activatable {
+  background-color: @wmde_component_hover_color;
+}
+
+dropdown popover.menu listview > row image,
+combobox popover.menu listview > row image {
   color: @wmde_accent_text_color;
 }
 

@@ -103,6 +103,16 @@ menu menuitem check:not(:checked):not(:indeterminate),
   -gtk-icon-source: none;
 }
 
+/* A combo box opens a plain menu that reserves no check column, its items holding a cell
+ * view. The margin puts their text 30 from the outer edge, where a menu's icon column ends. */
+menu menuitem > cellview:dir(ltr) {
+  margin-left: 19px;
+}
+
+menu menuitem > cellview:dir(rtl) {
+  margin-right: 19px;
+}
+
 /* Divider: a 7 px block, 3 + 1 px line + 3, across the full inner width. */
 menu separator,
 .menu separator,
