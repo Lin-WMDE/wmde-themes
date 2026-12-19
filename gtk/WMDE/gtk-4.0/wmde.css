@@ -4,14 +4,16 @@
 /* adw-gtk3's tweaks pin the accent and two surfaces to libadwaita's own values; give them
  * back to the named colors, which carry the WMDE palette. The window is rounded on 4.
  * adw-gtk3 draws .monospace from two variables that only libadwaita sets at run time; without
- * them a plain GTK 4 program shows .monospace text in the proportional font. */
+ * them a plain GTK 4 program shows .monospace text in the proportional font. The family is the
+ * theme's default monospace font; the generated user gtk.css replaces it with the one chosen in
+ * Settings. */
 :root {
   --accent-bg-color: @accent_bg_color;
   --accent-fg-color: @accent_fg_color;
   --window-bg-color: @window_bg_color;
   --headerbar-bg-color: @headerbar_bg_color;
   --window-radius: 4px;
-  --monospace-font-family: monospace;
+  --monospace-font-family: "Noto Sans Mono";
   --monospace-font-size: 1em;
 }
 
