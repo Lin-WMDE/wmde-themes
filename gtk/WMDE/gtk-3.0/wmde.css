@@ -1,6 +1,13 @@
 /* WMDE rules on top of adw-gtk3 for GTK 3. Colors come from the wmde_* named colors;
  * sizes are those of the WMDE stack at 100 % scale. */
 
+/* Monospace text in the theme's default monospace font rather than the fontconfig alias, the
+ * same family as on GTK 4; the generated user gtk.css replaces it with the one chosen in
+ * Settings. */
+.monospace {
+  font-family: "Noto Sans Mono";
+}
+
 /* Menus: menu bar menus, context menus and combo box menus.
  * Square items highlighted border to border, 28 high, 2 px corners, 1 px border, no shadow. */
 /* The 1 px border is drawn by the popup window's decoration: GTK 3 does not draw a menu's
