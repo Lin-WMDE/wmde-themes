@@ -37,10 +37,10 @@ NOMINAL_SIZES = (24, 30, 36, 48, 60, 72)
 
 THEMES = (
     # directory, index Name, source set, svg directory, recolour to a dark arrow
-    ("WMDE-cursors", "WMDE", "qogir", "svg", False),
-    ("WMDE-cursors-white", "WMDE White", "qogir", "svg-Dark", False),
-    ("WMDE-Classic-cursors", "WMDE Classic", "classic", "svg", True),
-    ("WMDE-Classic-cursors-white", "WMDE Classic White", "classic", "svg", False),
+    ("WMDE-cursors", "WMDE Cursors", "qogir", "svg", False),
+    ("WMDE-cursors-white", "WMDE Cursors White", "qogir", "svg-Dark", False),
+    ("WMDE-Classic-cursors", "WMDE Classic Cursors", "classic", "svg", True),
+    ("WMDE-Classic-cursors-white", "WMDE Classic Cursors White", "classic", "svg", False),
 )
 
 # CSS cursor names a Wayland client may ask for, with the legacy names that also count.
@@ -298,6 +298,10 @@ def build_theme(dest: Path, directory: str, name: str, source: str, svg_dir: str
     link_aliases(scalable, aliases)
     check_coverage(directory, xcursors)
     check_coverage(directory, scalable)
+    # A cursor-only theme by the icon theme spec: [Icon Theme] with no Directories, which is
+    # what icon theme pickers use to leave it out. The Name says "Cursors" so it never reads
+    # as the WMDE icon theme. No Hidden=true: the spec hides such a theme from every theme
+    # picker, cursor pickers included.
     (out / "index.theme").write_text(
         f"[Icon Theme]\nName={name}\nComment=WMDE cursor theme\n"
     )
