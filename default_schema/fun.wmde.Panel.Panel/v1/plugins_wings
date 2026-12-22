@@ -1,1 +1,1 @@
-Some((["fun.wmde.start-menu","fun.wmde.AppList"],["fun.wmde.AppletStatusArea","fun.wmde.AppletInputSources","fun.wmde.AppletAudio","fun.wmde.AppletNetwork","fun.wmde.AppletBluetooth","fun.wmde.AppletBattery","fun.wmde.AppletTime","fun.wmde.AppletNotifications"]))
+Some((["fun.wmde.start-menu","fun.wmde.AppList"],["fun.wmde.AppletStatusArea","fun.wmde.AppletInputSources","fun.wmde.AppletAudio","fun.wmde.AppletNetwork","fun.wmde.AppletModem","fun.wmde.AppletBluetooth","fun.wmde.AppletBattery","fun.wmde.AppletTime","fun.wmde.AppletNotifications"]))
